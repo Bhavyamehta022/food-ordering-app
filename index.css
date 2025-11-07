@@ -1,0 +1,116 @@
+.header {
+    background-color: #f0f0f0;
+    padding: 20px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    height: 100px;
+    width: 100px;
+}
+.nav-items {
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+    margin-right: 100px;
+    font-size: 25px;
+}
+.body {
+    font-size: 20px;
+    margin: 15px 10px;
+}
+.search {
+    padding: 5px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.search input{
+    width: 500px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid black;
+    margin: 0px 10px;
+}
+
+.search button {
+    padding: 5px 15px;
+    font-size: 20px;
+    border-radius: 5px;
+    border: 1px solid black;
+    background-color: orange;
+    cursor: pointer;
+}
+
+.restCard {
+    display: inline-block;
+    box-shadow: 2px 2px 5px 2px grey;
+    margin: 20px;
+    border-radius: 10px;
+    width: 300px;
+    height: 400px;
+    text-align: center;
+    font-size: 15px;
+    background-color: white;
+    white-space: normal;       /* allow wrapping */
+    word-break: normal;        /* don’t break words mid-way */
+    overflow-wrap: break-word;
+    padding-bottom: 10px;
+}
+
+.restCard:hover {
+    border: 2px solid rgb(120, 112, 112);
+    cursor: pointer;
+}
+
+.restImage {
+    width: 300px;
+    height: 200px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.restContainer {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 10px;
+    text-align: center;
+}
+
+.topRated {
+    margin: 10px;
+    text-align: center;
+    font-size: medium;
+}
+.topRatedBtn {
+    border-radius: 20px;
+    cursor: pointer;
+    background-color: rgb(235, 203, 143)
+}
+.shimmer-container {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    margin: 20px;
+}
+.shimmer-card {
+    height: 400px;
+    width: 300px;
+    display: flex;
+    margin: 10px;
+    background-color: rgb(230, 227, 227);
+    box-shadow: 2px 2px 5px 2px rgb(255, 255, 255);
+    border-radius: 20px;
+}
+.menuContainer {
+    display: inline;
+    margin: 10px;
+    text-align: center;
+}
+.resHeader {
+    box-shadow: 2px 2px 5px 2px rgb(129, 105, 105); 
+    border-radius: 20px;
+    padding:20px;
+    margin: 10px;
+}
