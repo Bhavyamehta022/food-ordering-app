@@ -13,7 +13,6 @@ const Body = () => {
 
   const topRated = (resList) => {
     const filteredList = resList.filter((res) => res.info.avgRating > 4.5);
-    console.log(filteredList);
     setFilteredRes(filteredList);
   };
 
@@ -26,7 +25,6 @@ const Body = () => {
     setListOfRes(restaurants);
     setFilteredRes(restaurants);
   };
-
   useEffect(() => {
     fetchData();
   }, []);

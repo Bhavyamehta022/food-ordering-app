@@ -9,8 +9,7 @@ const RestCard = (props) => {
     totalRatingsString,
     costForTwo,
     cloudinaryImageId,
-  } = resData?.info;
-  console.log(resData?.info);
+   } = resData?.info;
   return (
     <div className="restCard">
       <img className="restImage" src={CDN_URL + cloudinaryImageId} />
@@ -21,5 +20,16 @@ const RestCard = (props) => {
     </div>
   );
 };
+
+export const withPromotedLabel = (RestCard)=>{
+  return (props)=>{
+    return (
+      <div className="promotedContainer">
+        <label className="promoted">Promoted</label>
+        <RestCard {...props}/>
+      </div>
+    )
+  }
+}
 
 export default RestCard;

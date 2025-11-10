@@ -114,3 +114,18 @@
     padding:20px;
     margin: 10px;
 }
+.promoted{
+    display: flex;
+    background-color: black;
+    color:white;
+    flex-wrap: wrap;
+    border-radius: 10px;
+    width: 80px;
+    margin: 10px 0;
+    padding: 5px 10px ;
+    position: absolute;
+    left:20px;
+}
+.promotedContainer{
+    position: relative;
+}
