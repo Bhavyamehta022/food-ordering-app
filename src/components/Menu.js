@@ -2,17 +2,22 @@ import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
 import { MENU_URL } from "../utils/constant";
 import { useParams } from "react-router-dom";
+import { mockMenuData } from "../utils/mockMenu";
+import { ResCategory } from "./ResCategory";
 const Menu = () => {
   const [resMenu, setResMenu] = useState(null);
   const { resId } = useParams();
-  console.log(MENU_URL + resId + "&catalog_qa=undefined&submitAction=ENTER");
   useEffect(() => {
     fetchApi();
   }, []);
   const fetchApi = async () => {
-    const data = await fetch(MENU_URL + resId +"&catalog_qa=undefined&query=Noodles&submitAction=ENTER");
-    const json = await data.json();
-    setResMenu(json);
+    const data = mockMenuData;
+
+    const restaurant = data.restaurants.find(
+      (r) => r.data.cards[2].card.card.info.id === resId
+    );
+
+    setResMenu(restaurant);
   };
   if (resMenu === null) {
     return <Shimmer />;
@@ -22,6 +27,12 @@ const Menu = () => {
   const dishDetails =
     resMenu?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards[3]?.card
       ?.card?.itemCards;
+  const categories =
+    resMenu?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards.filter(
+      (c) =>
+        c.card?.card?.["@type"] ===
+        "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory"
+    );
   return (
     <div className="menuContainer">
       <div className="resHeader">
@@ -29,17 +40,10 @@ const Menu = () => {
         <p>
           {costForTwoMessage} - {avgRating + " Star"}
         </p>
-        <p>{cuisines.join(", ")}</p>
       </div>
-
-      <h2>Menu</h2>
-      <ul>
-        {dishDetails.map((dish) => (
-          <li key={dish?.card?.info?.id}>
-            {dish?.card?.info?.name} - {dish?.card?.info?.price / 100 + "/-"}
-          </li>
-        ))}
-      </ul>
+      {categories.map((category) => {
+        return <ResCategory key={category?.card?.card} data={category?.card?.card} />;
+      })}
     </div>
   );
 };

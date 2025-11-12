@@ -8,19 +8,34 @@ import About from "./components/About";
 import Error from "./components/Error";
 import Contact from "./components/Contact";
 import Menu from "./components/Menu";
-import {lazy, Suspense} from "react";
+import { lazy, Suspense, UserContext, useState, useEffect } from "react";
 import Shimmer from "./components/Shimmer";
+import UserContext from "./components/UserContext";
+import { Provider } from "react-redux";
+import { appStore } from "./utils/appStore";
+import {Cart} from "./components/Cart";
 
-const Grocery = lazy(()=>import("./components/Grocery"));
+const Grocery = lazy(() => import("./components/Grocery"));
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 const AppLayout = () => {
+  const [userInfo, setUserInfo] = useState(null);
+  useEffect(() => {
+    const data = {
+      name: "Default user",
+    };
+    setUserInfo(data.name);
+  }, []);
   return (
-    <div className="app">
-      <HeaderComponent />
-      <Outlet />
-    </div>
+    <Provider store={appStore}>
+      <div className="app">
+        <HeaderComponent />
+        <UserContext.Provider value={{ loggedInUser: userInfo, setUserInfo }}>
+          <Outlet />
+        </UserContext.Provider>
+      </div>
+    </Provider>
   );
 };
 const appRouter = createBrowserRouter([
@@ -49,8 +64,17 @@ const appRouter = createBrowserRouter([
         errorElement: <Error />,
       },
       {
+        path: "/cart",
+        element: <Cart />,
+        errorElement: <Error />,
+      },
+      {
         path: "/grocery",
-        element: <Suspense fallback={<Shimmer/>}><Grocery /></Suspense>,
+        element: (
+          <Suspense fallback={<Shimmer />}>
+            <Grocery />
+          </Suspense>
+        ),
         errorElement: <Error />,
       },
     ],

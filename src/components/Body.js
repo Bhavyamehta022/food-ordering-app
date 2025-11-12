@@ -1,8 +1,9 @@
-import RestCard from "./ResContainer";
-import { useState, useRef, useEffect } from "react";
+import RestCard, { withPromotedLabel } from "./ResContainer";
+import { useState, useRef, useEffect, useContext } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "./UserContext";
 
 const Body = () => {
   const [listOfRes, setListOfRes] = useState([]);
@@ -28,7 +29,11 @@ const Body = () => {
   useEffect(() => {
     fetchData();
   }, []);
+  console.log(listOfRes);
+
   const onlineStatus = useOnlineStatus();
+  const PromotedRestCard = withPromotedLabel(RestCard);
+  const { loggedInUser, setUserInfo } = useContext(UserContext);
   if (onlineStatus === false) {
     return <h1>Looks like you don't have a connection!</h1>;
   }
@@ -64,12 +69,25 @@ const Body = () => {
           Top Rated Restaurants
         </button>
       </div>
+      <div>
+        <label>User Name: </label>
+        <input
+          value={loggedInUser}
+          onChange={(e) => {
+            setUserInfo(e.target.value);
+          }}
+        ></input>
+      </div>
       <div className="restContainer">
         {filteredRes.map((res) => (
           <Link key={res.info.id} to={"/menu/" + res.info.id}>
             {" "}
             {/** Parent should have key property*/}
-            <RestCard resData={res} />
+            {parseFloat(res.info.avgRating) > 4.3 ? (
+              <RestCard resData={res} />
+            ) : (
+              <PromotedRestCard resData={res} />
+            )}
           </Link>
         ))}
       </div>
